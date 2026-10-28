@@ -32,15 +32,20 @@
     <div class="container">
         <h1>🍔 FoodCalorie Pro</h1>
         <p class="subtitle">116条连锁餐饮营养数据，让AI帮你吃得更明白</p>
+        <div style="text-align:center;margin-bottom:30px;">
+            <span style="display:inline-block;background:#1e293b;border:1px solid #334155;color:#f59e0b;padding:8px 16px;border-radius:999px;font-size:0.9em;">🛡️ 由给官方 MCP SDK 提过 PR 的开发者维护 · python-sdk #3746 已合并</span>
+        </div>
 
         <div class="card">
-            <div class="price">¥49 <span>买断制 · 永久可用</span></div>
+            <div class="price">¥29 <span>早鸟价 · 限时至 2026-11-04 / 前50名</span></div>
+            <div style="margin:10px 0 0;font-size:0.95em;color:#94a3b8;">原价 <s style="color:#64748b;">¥49</s> &nbsp;·&nbsp; 早鸟结束后涨至 <span style="color:#f59e0b;font-weight:bold;">¥69</span></div>
             <ul class="features">
                 <li>覆盖14个主流连锁品牌</li>
                 <li>含咖啡因、钠含量等详细营养数据</li>
                 <li>每条数据带官方来源链接</li>
                 <li>小版本更新免费（新增品牌）</li>
                 <li>三行代码即可集成到您的MCP服务</li>
+                <li style="color:#f59e0b;font-weight:bold;">🎁 赠品：Windows 运维工具箱（含 GBK BAT 生成器、PC 体检脚本、注册表备份工具，价值 ¥99）</li>
             </ul>
             <a href="#buy" class="btn">立即购买</a>
         </div>
@@ -74,7 +79,8 @@ export FOODCALORIE_EXTRA_DATA=/path/to/pro_foods.json
 
         <div class="contact" id="buy">
             <h3 style="color:#f59e0b;margin-bottom:20px;">💳 立即购买</h3>
-            <p style="margin-bottom:20px;">扫码支付宝转账 <span class="highlight">¥49</span>，付款后邮件至 <span class="highlight">jihaochang1@github.com</span> 获取 Pro 数据包</p>
+            <p style="margin-bottom:20px;">扫码支付宝转账 <span class="highlight">¥29</span>（早鸟价，原价 <s style="color:#94a3b8;">¥49</s>），付款后邮件至 <span class="highlight">jihaochang1@github.com</span> 获取 Pro 数据包</p>
+            <p style="font-size:0.85em;color:#94a3b8;">💡 国内用户直接扫码支付宝即可；海外用户请邮件联系，安排等值支付（Stripe 国际支付即将上线）。企业批量采购支持银行对公转账。</p>
             <div style="text-align:center;margin:25px 0;">
                 <img src="alipay_qr.jpg" alt="支付宝收款码" style="border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.4);max-width:280px;width:100%;">
             </div>
@@ -84,6 +90,7 @@ export FOODCALORIE_EXTRA_DATA=/path/to/pro_foods.json
 
         <div class="cta">
             <p style="color:#94a3b8;">已有 <span class="highlight">136+</span> 开发者使用免费版 | 持续更新中</p>
+            <p style="margin-top:12px;"><a href="https://gist.github.com/Jihaochang1/a1411087f9d4db4551ab08cfef66c9cc" style="color:#93c5fd;text-decoration:none;">📖 读技术文章：我给官方 MCP SDK 提了 PR，顺手做了这个热量库</a></p>
         </div>
     </div>
 </body>
