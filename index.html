@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <!--
-  维护提示（改价格/收款方式只改这三处）：
-  1. PRICE_CN  = 早鸟人民币价    2. PRICE_USD = 海外美元价（需与 Agensi 一致）
-  3. PAYPAL_EMAIL = PayPal 收款邮箱
+  维护提示（改价格只改这三处）：
+  1. 早鸟人民币价 ¥29（限时至 2026-11-04，之后 ¥49）
+  2. 海外美元价 $6.99（须与 Agensi 列表价一致）
+  3. 交付邮箱 jihaochang1@github.com
+  PayPal 目前走「邮件索取收款请求」，若日后开通 paypal.me，把按钮 href 换成直付链接即可。
 -->
 <html lang="zh-CN">
 <head>
@@ -138,13 +140,13 @@ export FOODCALORIE_EXTRA_DATA=/path/to/pro_foods.json
                 </div>
                 <div class="pay-box">
                     <h4>🌍 海外：PayPal</h4>
-                    <p><strong style="color:#f59e0b;">$6.99 USD</strong><br>收款邮箱 <code>358550956@qq.com</code>，备注填 <code>FCPRO</code></p>
-                    <a class="btn btn-paypal" style="margin-top:12px;font-size:0.95em;padding:12px;" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=358550956%40qq.com&item_name=FoodCalorie%20Pro&amount=6.99&currency_code=USD&no_shipping=1" target="_blank" rel="noopener">用 PayPal 支付 $6.99</a>
+                    <p><strong style="color:#f59e0b;">$6.99 USD</strong><br>邮件告知要买，我给你发 PayPal 收款请求（Invoice），付完立即交付</p>
+                    <a class="btn btn-paypal" style="margin-top:12px;font-size:0.95em;padding:12px;" href="mailto:jihaochang1@github.com?subject=%E8%B4%AD%E4%B9%B0%20FoodCalorie%20Pro%20%28PayPal%29&body=%E6%88%91%E8%A6%81%E4%B9%B0%20FoodCalorie%20Pro%EF%BC%8C%E8%AF%B7%E5%8F%91%20PayPal%20%E6%94%B6%E6%AC%BE%E8%AF%B7%E6%B1%82%E3%80%82%0A%0A%E6%88%91%E7%9A%84%20PayPal%20%E8%B4%A6%E5%8F%B7%EF%BC%9A">索取 PayPal 收款请求</a>
                 </div>
                 <div class="pay-box">
                     <h4>⚡ 海外：Agensi 平台</h4>
-                    <p><strong style="color:#f59e0b;">$6.99 USD</strong><br>平台自动交付、自动结算、代扣税，无需邮件往返</p>
-                    <a class="btn btn-agensi" style="margin-top:12px;font-size:0.95em;padding:12px;" href="https://www.agensi.io/skills/foodcalorie-pro-data" target="_blank" rel="noopener">在 Agensi 购买</a>
+                    <p><strong style="color:#f59e0b;">$6.99 USD</strong><br>平台自动交付、自动结算、代扣税，付完直接下载，无需邮件往返</p>
+                    <a class="btn btn-agensi" style="margin-top:12px;font-size:0.95em;padding:12px;" href="https://www.agensi.io/skills/foodcalorie-pro-data" target="_blank" rel="noopener">在 Agensi 购买（即时交付）</a>
                 </div>
             </div>
 
@@ -159,7 +161,7 @@ export FOODCALORIE_EXTRA_DATA=/path/to/pro_foods.json
                 </div>
             </div>
             <p class="note" style="text-align:center;">收款人：季浩昌 · 企业批量采购支持银行对公转账（邮件联系）</p>
-            <p class="note" style="text-align:center;margin-top:8px;">PayPal 链接如打不开（个别网络环境），直接向 <code>358550956@qq.com</code> 转账即可，或邮件告诉我，我发收款请求。</p>
+            <p class="note" style="text-align:center;margin-top:8px;">PayPal 走「收款请求」而非公开收款码，是为了避免金额输错、也避免把收款账号摊在公网上被扫。邮件里只写你要买的商品，其余我来处理。</p>
         </div>
 
         <div style="text-align:center;margin-top:34px;">
