@@ -46,7 +46,10 @@
         .pay-box { background: #172334; border: 1px solid #334155; border-radius: 12px; padding: 18px; }
         .pay-box h4 { color: #e2e8f0; font-size: 1em; margin-bottom: 6px; }
         .pay-box p { font-size: 0.85em; color: #94a3b8; line-height: 1.6; }
-        .qr-row { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin: 22px 0 10px; }
+        .qr-row { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin: 22px 0 10px; }
+        .qr-item { text-align: center; }
+        .qr-item img { display: block; width: 172px; height: 172px; border-radius: 10px; background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,0.45); }
+        .qr-item p { margin: 8px 0 0; font-size: 0.85em; color: #94a3b8; }
         .note { font-size: 0.84em; color: #94a3b8; line-height: 1.7; }
         .warn { background: #2a1f14; border: 1px solid #5a3d16; border-radius: 10px; padding: 14px 16px; font-size: 0.86em; color: #fbbf24; line-height: 1.7; margin-top: 14px; }
         code { background: #0f172a; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: #93c5fd; }
@@ -151,13 +154,13 @@ export FOODCALORIE_EXTRA_DATA=/path/to/pro_foods.json
             </div>
 
             <div class="qr-row">
-                <div style="text-align:center;">
-                    <img src="alipay_qr.jpg" alt="支付宝收款码" style="border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.4);max-width:200px;width:100%;">
-                    <p style="margin:8px 0 0;font-size:0.85em;color:#94a3b8;">支付宝 ¥29</p>
+                <div class="qr-item">
+                    <img src="alipay_qr_clean.png" alt="支付宝收款码">
+                    <p>支付宝 · ¥29</p>
                 </div>
-                <div style="text-align:center;">
-                    <img src="wechat_qr.png" alt="微信收款码" style="border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.4);max-width:200px;width:100%;">
-                    <p style="margin:8px 0 0;font-size:0.85em;color:#94a3b8;">微信 ¥29</p>
+                <div class="qr-item">
+                    <img src="wechat_qr_clean.png" alt="微信收款码">
+                    <p>微信 · ¥29</p>
                 </div>
             </div>
             <p class="note" style="text-align:center;">收款人：季浩昌 · 企业批量采购支持银行对公转账（邮件联系）</p>
