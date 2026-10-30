@@ -59,7 +59,7 @@
 
         <p>你让 Agent 算「瑞幸生椰拿铁多少大卡」，它要么瞎编，要么给你一个美国星巴克的近似值。对于中国用户，这是刚需——我们天天吃麦当劳、肯德基、瑞幸、蜜雪冰城，但数据散、且多数要自己爬。</p>
 
-        <p>于是我做了 <a href="https://github.com/Jihaochang1/foodcalorie-mcp"><code>foodcalorie-mcp</code></a>：一个 MCP Server，6 个工具（条形码查询、名称搜索、营养汇总、健康建议、品类浏览、营养对比），Agent 直接调。</p>
+        <p>于是我做了 <a href="https://github.com/Jihaochang1/foodcalorie-mcp"><code>foodcalorie-mcp</code></a>：一个 MCP Server，6 个工具（条码查询、名称搜索、营养汇总、健康建议、品类浏览、营养对比），Agent 直接调。这里先交代一个坑：免费版内置的条码是<strong>示例码</strong>，不是真实商品 EAN，实际检索请走名称搜索——这点我写在 README 最前面，不想让人装上才发现。</p>
 
         <h2>二、我是谁（为什么你该信这份数据）</h2>
 
@@ -72,7 +72,7 @@
 
         <p>这里有个真实的踩坑，顺便分享。我之前提过 #3780：修复「请求没有 <code>Authorization</code> 头时应该返回 401」。按 RFC 6750 §3.1，正确做法是返回一个 <code>Bearer</code> challenge（带 <code>resource_metadata</code>），<strong>而不是直接扔一个 <code>error="invalid_token"</code></strong>。但那个 PR 最后被关闭、没合并——原因是官方维护者更关心别的方向。<strong>教训：开源贡献要押在 maintainer 真正需要的 issue 上，而不是自己觉得重要的。</strong></p>
 
-        <p>这个经历让我更在意「生产级」三个字：数据要对、来源要可溯源、行为要符合规范。</p>
+        <p>这个经历让我更在意「能不能上生产」这件事：数据要对、来源要可溯源、缺失要敢承认。</p>
 
         <h2>三、技术实现：一个能用的热量 MCP 怎么搭</h2>
 
@@ -110,28 +110,33 @@ export FOODCALORIE_EXTRA_DATA=/path/to/pro_foods.json
                 <tr>
                     <th style="width:22%;"></th>
                     <th style="width:33%;">免费版</th>
-                    <th>Pro（早鸟 ¥29 限时，原价 ¥49 买断）</th>
+                    <th>Pro（早鸟 ¥29 限时至 2026-11-04，恢复价 ¥49 买断）</th>
                 </tr>
             </thead>
             <tbody>
-                <tr><td>数据量</td><td>103 条通用食品</td><td><strong>+116 条 / 14 个连锁品牌真实菜单</strong></td></tr>
-                <tr><td>品牌覆盖</td><td>通用</td><td>肯德基、麦当劳、星巴克、瑞幸、海底捞、蜜雪冰城、喜茶、奈雪…</td></tr>
-                <tr><td>营养维度</td><td>基础</td><td>含<strong>咖啡因、钠含量、过敏原</strong></td></tr>
-                <tr><td>数据溯源</td><td>—</td><td><strong>每条带官方来源链接</strong>，可核对</td></tr>
-                <tr><td>赠品</td><td>—</td><td>价值 ¥99 的 Windows 运维工具箱</td></tr>
+                <tr><td>数据量</td><td>103 条通用食品</td><td><strong>+116 条 / 14 个连锁品牌菜单</strong></td></tr>
+                <tr><td>品牌覆盖</td><td>通用</td><td>肯德基 24、海底捞 20、蜜雪冰城 16、麦当劳 14、星巴克 14、瑞幸 11、喜茶 5、古茗 4…</td></tr>
+                <tr><td>热量覆盖</td><td>103/103</td><td><strong>116/116</strong></td></tr>
+                <tr><td>营养维度</td><td>四大宏量全覆盖，钠/糖/维生素部分条目有</td><td>蛋白质 59、脂肪 61、碳水 54、糖 15、钠 4、咖啡因 21（<strong>如实标注覆盖数</strong>）</td></tr>
+                <tr><td>过敏原</td><td>无</td><td><strong>同样没有</strong>——不提供，也不让 AI 去猜</td></tr>
+                <tr><td>数据溯源</td><td>—</td><td><strong>116/116 带官方来源链接</strong>，可逐条核对</td></tr>
             </tbody>
         </table>
 
         <p>免费版已经够你跑通 Agent；Pro 解决的是「<strong>我想问的是具体某家连锁的某款产品</strong>」这个真实场景。</p>
 
+        <p>这里我做了个反商业的决定：<strong>把覆盖率写在商品页上</strong>。钠只有 4/116，糖只有 15/116，我没凑数、没按品类均值填。因为一旦有人拿这份数据做饮食控制，编出来的钠含量比没有钠含量危险得多。</p>
+
         <h2>五、为什么值得（早鸟 ¥29，原价 ¥49）</h2>
 
-        <p>现在限时早鸟价 <strong>¥29</strong>（截至 2026-11-04 或前 50 名，之后涨回 ¥49、再涨 ¥69）。说实话，这价格就是「帮你省掉自己爬菜单 + 逐条核对源头的时间」。连锁菜单经常变、热量还分大小杯/规格，自己维护成本不低。我做的是<strong>真实来源、可溯源、一次买断永久用</strong>，不是订阅制（我本人也不喜欢订阅）。</p>
+        <p>现在限时早鸟价 <strong>¥29</strong>（截至 2026-11-04，之后恢复 ¥49）。说实话，这价格就是「帮你省掉自己爬菜单 + 逐条核对源头的时间」。连锁菜单经常变、热量还分大小杯/规格，自己维护成本不低。我做的是<strong>真实来源、可溯源、一次买断永久用</strong>，不是订阅制（我本人也不喜欢订阅）。</p>
+
+        <p>海外用户支持 PayPal（$6.99）与 Agensi 平台（自动交付）。</p>
 
         <div class="buycard">
             <h3>💳 立即购买 Pro 数据包</h3>
-            <div class="price">¥29 <span>早鸟价 · 限时至 2026-11-04 / 前 50 名</span></div>
-            <p style="margin:6px 0 0;font-size:0.92em;">原价 <s style="color:#64748b;">¥49</s> &nbsp;·&nbsp; 早鸟结束后涨至 <span style="color:#f59e0b;font-weight:bold;">¥69</span></p>
+            <div class="price">¥29 <span>早鸟价 · 限时至 2026-11-04</span></div>
+            <p style="margin:6px 0 0;font-size:0.92em;">原价 <s style="color:#64748b;">¥49</s> &nbsp;·&nbsp; 早鸟结束后恢复 <span style="color:#f59e0b;font-weight:bold;">¥49</span></p>
             <p style="margin-top:14px;">扫码转账 <strong style="color:#f59e0b;">¥29</strong>（支付宝 / 微信均可），付款后把<strong>截图</strong>发到 <strong style="color:#f59e0b;">jihaochang1@github.com</strong>，标题写「FCPRO付款」，我会立即回复发送下载链接。</p>
             <div class="qrs">
                 <div>
@@ -143,7 +148,7 @@ export FOODCALORIE_EXTRA_DATA=/path/to/pro_foods.json
                     <p>微信</p>
                 </div>
             </div>
-            <p style="font-size:0.85em;color:#94a3b8;">海外用户请邮件联系安排等值支付；企业批量采购支持银行对公转账。</p>
+            <p style="font-size:0.85em;color:#94a3b8;">海外用户：PayPal <strong style="color:#f59e0b;">$6.99</strong>（收款邮箱 358550956@qq.com，备注 FCPRO）或 Agensi 平台自动交付；企业批量采购支持银行对公转账。</p>
             <a href="index.html" class="btn">查看完整产品说明</a>
         </div>
 

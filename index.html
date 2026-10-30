@@ -1,103 +1,171 @@
 <!DOCTYPE html>
+<!--
+  维护提示（改价格/收款方式只改这三处）：
+  1. PRICE_CN  = 早鸟人民币价    2. PRICE_USD = 海外美元价（需与 Agensi 一致）
+  3. PAYPAL_EMAIL = PayPal 收款邮箱
+-->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FoodCalorie Pro - 连锁餐饮营养数据库</title>
+    <title>FoodCalorie Pro - 连锁餐饮营养数据库（116条 / 14品牌）</title>
+    <meta name="description" content="116 条中国连锁餐饮菜单营养数据，14 个品牌，卡路里全覆盖、每条带官方来源。¥29 早鸟买断，海外支持 PayPal / Agensi。">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; }
-        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
-        h1 { font-size: 2.5em; text-align: center; margin-bottom: 10px; background: linear-gradient(135deg, #f59e0b, #ef4444); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .subtitle { text-align: center; color: #94a3b8; margin-bottom: 40px; }
-        .card { background: #1e293b; border-radius: 16px; padding: 30px; margin-bottom: 20px; }
-        .price { font-size: 3em; font-weight: bold; color: #f59e0b; }
-        .price span { font-size: 0.4em; color: #94a3b8; }
-        .features { list-style: none; margin: 20px 0; }
-        .features li { padding: 10px 0; border-bottom: 1px solid #334155; }
-        .features li:before { content: "✅ "; color: #22c55e; }
-        .btn { display: block; width: 100%; padding: 16px; background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; font-size: 1.2em; font-weight: bold; border: none; border-radius: 12px; cursor: pointer; text-align: center; text-decoration: none; margin-top: 20px; }
+        .container { max-width: 820px; margin: 0 auto; padding: 40px 20px 60px; }
+        h1 { font-size: 2.4em; text-align: center; margin-bottom: 10px; background: linear-gradient(135deg, #f59e0b, #ef4444); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h2 { font-size: 1.15em; color: #f59e0b; margin-bottom: 14px; }
+        .subtitle { text-align: center; color: #94a3b8; margin-bottom: 28px; }
+        .badge { display: inline-block; background: #1e293b; border: 1px solid #334155; color: #f59e0b; padding: 8px 16px; border-radius: 999px; font-size: 0.88em; }
+        .card { background: #1e293b; border-radius: 16px; padding: 28px; margin-bottom: 20px; border: 1px solid #263449; }
+        .price { font-size: 2.8em; font-weight: bold; color: #f59e0b; line-height: 1.1; }
+        .price span { font-size: 0.35em; color: #94a3b8; font-weight: normal; }
+        .features { list-style: none; margin: 18px 0 4px; }
+        .features li { padding: 9px 0; border-bottom: 1px solid #334155; line-height: 1.6; }
+        .features li:before { content: "✅ "; }
+        .features li.miss { color: #94a3b8; }
+        .features li.miss:before { content: "⛔ "; }
+        .btn { display: block; width: 100%; padding: 15px; background: linear-gradient(135deg, #f59e0b, #d97706); color: #111; font-size: 1.1em; font-weight: bold; border: none; border-radius: 12px; cursor: pointer; text-align: center; text-decoration: none; margin-top: 16px; }
         .btn:hover { opacity: 0.9; }
-        .brands { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin: 20px 0; }
-        .brand { background: #334155; padding: 15px; border-radius: 8px; text-align: center; }
-        .brand-name { font-weight: bold; color: #f59e0b; }
-        .brand-count { color: #94a3b8; font-size: 0.9em; }
-        .cta { text-align: center; margin-top: 40px; }
-        .contact { background: #1e293b; border-radius: 16px; padding: 30px; text-align: center; }
-        .contact p { margin: 10px 0; color: #94a3b8; }
+        .btn-ghost { background: transparent; border: 1px solid #475569; color: #cbd5e1; }
+        .btn-paypal { background: linear-gradient(135deg, #0070ba, #003087); color: #fff; }
+        .btn-agensi { background: linear-gradient(135deg, #6366f1, #4338ca); color: #fff; }
+        .brands { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 16px 0 4px; }
+        .brand { background: #263449; padding: 12px 8px; border-radius: 8px; text-align: center; }
+        .brand-name { font-weight: bold; color: #f59e0b; font-size: 0.95em; }
+        .brand-count { color: #94a3b8; font-size: 0.8em; margin-top: 2px; }
+        .contact { background: #1e293b; border-radius: 16px; padding: 28px; border: 1px solid #263449; }
         .highlight { color: #f59e0b; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9em; margin-top: 10px; }
+        th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid #334155; }
+        th { color: #94a3b8; font-weight: 600; }
+        .pay-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+        .pay-box { background: #172334; border: 1px solid #334155; border-radius: 12px; padding: 18px; }
+        .pay-box h4 { color: #e2e8f0; font-size: 1em; margin-bottom: 6px; }
+        .pay-box p { font-size: 0.85em; color: #94a3b8; line-height: 1.6; }
+        .qr-row { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin: 22px 0 10px; }
+        .note { font-size: 0.84em; color: #94a3b8; line-height: 1.7; }
+        .warn { background: #2a1f14; border: 1px solid #5a3d16; border-radius: 10px; padding: 14px 16px; font-size: 0.86em; color: #fbbf24; line-height: 1.7; margin-top: 14px; }
+        code { background: #0f172a; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: #93c5fd; }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>🍔 FoodCalorie Pro</h1>
-        <p class="subtitle">116条连锁餐饮营养数据，让AI帮你吃得更明白</p>
-        <div style="text-align:center;margin-bottom:30px;">
-            <span style="display:inline-block;background:#1e293b;border:1px solid #334155;color:#f59e0b;padding:8px 16px;border-radius:999px;font-size:0.9em;">🛡️ 向官方 MCP SDK（python-sdk / typescript-sdk）提交 PR 的开发者维护</span>
+        <p class="subtitle">116 条连锁餐饮菜单营养数据 · 14 个品牌 · 卡路里全覆盖</p>
+        <div style="text-align:center;margin-bottom:28px;">
+            <span class="badge">🛡️ 官方 MCP SDK（python-sdk / typescript-sdk）PR 提交者维护</span>
         </div>
 
         <div class="card">
-            <div class="price">¥29 <span>早鸟价 · 限时至 2026-11-04 / 前50名</span></div>
-            <div style="margin:10px 0 0;font-size:0.95em;color:#94a3b8;">原价 <s style="color:#64748b;">¥49</s> &nbsp;·&nbsp; 早鸟结束后涨至 <span style="color:#f59e0b;font-weight:bold;">¥69</span></div>
+            <div class="price">¥29 <span>早鸟价 · 限时至 2026-11-04</span></div>
+            <p style="margin-top:8px;font-size:0.95em;color:#94a3b8;">之后恢复 <span style="color:#e2e8f0;">¥49</span> 买断 · 海外 <span class="highlight">$6.99</span>（PayPal / Agensi）· 一次性付费，不是订阅</p>
             <ul class="features">
-                <li>覆盖14个主流连锁品牌</li>
-                <li>含咖啡因、钠含量等详细营养数据</li>
-                <li>每条数据带官方来源链接</li>
-                <li>小版本更新免费（新增品牌）</li>
-                <li>三行代码即可集成到您的MCP服务</li>
-                <li style="color:#f59e0b;font-weight:bold;">🎁 赠品：Windows 运维工具箱（含 GBK BAT 生成器、PC 体检脚本、注册表备份工具，价值 ¥99）</li>
+                <li>116 条菜单数据，14 个连锁品牌（肯德基 24、海底捞 20、蜜雪冰城 16、麦当劳 14、星巴克 14…）</li>
+                <li><strong>热量 116/116 全覆盖</strong>，每条带官方来源链接，可逐条溯源</li>
+                <li>蛋白质 59 / 脂肪 61 / 碳水 54 / 糖 15 / 钠 4 / 咖啡因 21（<span class="highlight">按实际覆盖标注，不四舍五入不填充</span>）</li>
+                <li class="miss">不含过敏原数据 —— 没有可靠来源，宁缺勿造；数据里明确写了「不要猜」</li>
+                <li>一个环境变量加载进免费版，小版本更新免费</li>
             </ul>
-            <a href="#buy" class="btn">立即购买</a>
+            <a href="#buy" class="btn">立即购买 ¥29</a>
         </div>
 
         <div class="card">
-            <h3 style="margin-bottom:15px;color:#f59e0b;">📊 已覆盖品牌</h3>
-            <div class="brands">
-                <div class="brand"><div class="brand-name">肯德基</div><div class="brand-count">24条</div></div>
-                <div class="brand"><div class="brand-name">麦当劳</div><div class="brand-count">14条</div></div>
-                <div class="brand"><div class="brand-name">星巴克</div><div class="brand-count">14条</div></div>
-                <div class="brand"><div class="brand-name">瑞幸咖啡</div><div class="brand-count">11条</div></div>
-                <div class="brand"><div class="brand-name">海底捞</div><div class="brand-count">20条</div></div>
-                <div class="brand"><div class="brand-name">蜜雪冰城</div><div class="brand-count">16条</div></div>
-                <div class="brand"><div class="brand-name">喜茶</div><div class="brand-count">5条</div></div>
-                <div class="brand"><div class="brand-name">奈雪的茶</div><div class="brand-count">含官方低卡版</div></div>
+            <h2>📊 数据完整度（先说清楚你买到什么）</h2>
+            <table>
+                <tr><th>字段</th><th>覆盖</th><th>说明</th></tr>
+                <tr><td>热量</td><td>116 / 116</td><td>全部有值</td></tr>
+                <tr><td>官方来源链接</td><td>116 / 116</td><td>可点开核对</td></tr>
+                <tr><td>品牌 / 品名 / 规格</td><td>116 / 116</td><td>全部有值</td></tr>
+                <tr><td>蛋白质 · 脂肪 · 碳水</td><td>59 · 61 · 54</td><td>官方页有标注才录</td></tr>
+                <tr><td>糖</td><td>15 / 116</td><td>中国区营养表常不标糖</td></tr>
+                <tr><td>钠</td><td>4 / 116</td><td>覆盖率低，别当完整数据用</td></tr>
+                <tr><td>咖啡因</td><td>21 / 116</td><td>仅咖啡 / 茶饮品牌标注</td></tr>
+                <tr><td>过敏原</td><td>0</td><td>不提供</td></tr>
+            </table>
+            <div class="warn">
+                如果你要的是「每条 20 个字段全满」的数据集，这个产品不适合你 —— 市面上那种数据基本都是编的。<br>
+                如果你要的是「有就是有、没有就说没有」，并且让 AI 学会说「这个数据未公布」，那这正是它存在的理由。
             </div>
         </div>
 
         <div class="card">
-            <h3 style="margin-bottom:15px;color:#f59e0b;">💡 使用示例</h3>
-            <pre style="background:#0f172a;padding:15px;border-radius:8px;overflow-x:auto;font-size:0.9em;">
-# 安装免费版
+            <h2>🏷️ 已覆盖品牌</h2>
+            <div class="brands">
+                <div class="brand"><div class="brand-name">肯德基</div><div class="brand-count">24 条</div></div>
+                <div class="brand"><div class="brand-name">海底捞</div><div class="brand-count">20 条</div></div>
+                <div class="brand"><div class="brand-name">蜜雪冰城</div><div class="brand-count">16 条</div></div>
+                <div class="brand"><div class="brand-name">麦当劳</div><div class="brand-count">14 条</div></div>
+                <div class="brand"><div class="brand-name">星巴克</div><div class="brand-count">14 条</div></div>
+                <div class="brand"><div class="brand-name">瑞幸咖啡</div><div class="brand-count">11 条</div></div>
+                <div class="brand"><div class="brand-name">喜茶</div><div class="brand-count">5 条</div></div>
+                <div class="brand"><div class="brand-name">古茗</div><div class="brand-count">4 条</div></div>
+                <div class="brand"><div class="brand-name">奈雪的茶</div><div class="brand-count">2 条</div></div>
+                <div class="brand"><div class="brand-name">霸王茶姬</div><div class="brand-count">2 条</div></div>
+                <div class="brand"><div class="brand-name">茶颜悦色</div><div class="brand-count">1 条</div></div>
+                <div class="brand"><div class="brand-name">沪上阿姨</div><div class="brand-count">1 条</div></div>
+                <div class="brand"><div class="brand-name">茶百道</div><div class="brand-count">1 条</div></div>
+                <div class="brand"><div class="brand-name">一点点</div><div class="brand-count">1 条</div></div>
+            </div>
+            <p class="note" style="margin-top:14px;">共 116 条。新品牌持续加入，小版本免费更新。</p>
+        </div>
+
+        <div class="card">
+            <h2>💡 怎么用</h2>
+            <pre style="background:#0f172a;padding:15px;border-radius:8px;overflow-x:auto;font-size:0.88em;line-height:1.7;">
+# 1. 装免费版（Pro 包是数据文件，加载到免费版里用）
 pip install foodcalorie-mcp
 
-# 加载Pro数据包（任选其一）
+# 2. 指向 Pro 数据包
 export FOODCALORIE_EXTRA_DATA=/path/to/pro_foods.json
 
-# 问AI「瑞幸生椰拿铁多少大卡」即可
-            </pre>
+# 3. 问 AI 就行
+「瑞幸生椰拿铁多少大卡」
+「海底捞一顿大概多少热量」
+「肯德基和麦当劳的汉堡哪个热量低」</pre>
+            <p class="note" style="margin-top:12px;">免费版按<strong>名称关键词</strong>查询最稳（内置条码是示例值，非真实 EAN）。</p>
         </div>
 
         <div class="contact" id="buy">
-            <h3 style="color:#f59e0b;margin-bottom:20px;">💳 立即购买</h3>
-            <p style="margin-bottom:16px;">扫码转账 <span class="highlight">¥29</span>（早鸟价），付款后把<strong>截图</strong>发到 <span class="highlight">jihaochang1@github.com</span>，标题写「FCPRO付款」，我会立即回复发送 Pro 数据包下载链接。</p>
-            <p style="font-size:0.85em;color:#94a3b8;">💡 支付宝 / 微信均可；海外用户请邮件联系，安排等值支付（Stripe 国际支付即将上线）。企业批量采购支持银行对公转账。</p>
-            <div style="display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:25px 0;">
-                <div style="text-align:center;">
-                    <img src="alipay_qr.jpg" alt="支付宝收款码" style="border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.4);max-width:220px;width:100%;">
-                    <p style="margin:8px 0 0;font-size:0.85em;color:#94a3b8;">支付宝</p>
+            <h2>💳 选择支付方式</h2>
+            <p class="note" style="margin-bottom:4px;">付款后把<strong>订单截图或交易号</strong>发到 <span class="highlight">jihaochang1@github.com</span>（标题「FCPRO付款」），通常 12 小时内回复下载链接。</p>
+
+            <div class="pay-row">
+                <div class="pay-box">
+                    <h4>🇨🇳 国内：支付宝 / 微信</h4>
+                    <p><strong style="color:#f59e0b;">¥29</strong> 早鸟（原价 ¥49）<br>扫码转账 → 发截图 → 人工交付</p>
                 </div>
-                <div style="text-align:center;">
-                    <img src="wechat_qr.png" alt="微信收款码" style="border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.4);max-width:220px;width:100%;">
-                    <p style="margin:8px 0 0;font-size:0.85em;color:#94a3b8;">微信</p>
+                <div class="pay-box">
+                    <h4>🌍 海外：PayPal</h4>
+                    <p><strong style="color:#f59e0b;">$6.99 USD</strong><br>收款邮箱 <code>358550956@qq.com</code>，备注填 <code>FCPRO</code></p>
+                    <a class="btn btn-paypal" style="margin-top:12px;font-size:0.95em;padding:12px;" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=358550956%40qq.com&item_name=FoodCalorie%20Pro&amount=6.99&currency_code=USD&no_shipping=1" target="_blank" rel="noopener">用 PayPal 支付 $6.99</a>
+                </div>
+                <div class="pay-box">
+                    <h4>⚡ 海外：Agensi 平台</h4>
+                    <p><strong style="color:#f59e0b;">$6.99 USD</strong><br>平台自动交付、自动结算、代扣税，无需邮件往返</p>
+                    <a class="btn btn-agensi" style="margin-top:12px;font-size:0.95em;padding:12px;" href="https://www.agensi.io/skills/foodcalorie-pro-data" target="_blank" rel="noopener">在 Agensi 购买</a>
                 </div>
             </div>
-            <p style="font-size:0.9em;color:#94a3b8;">收款人：季浩昌</p>
+
+            <div class="qr-row">
+                <div style="text-align:center;">
+                    <img src="alipay_qr.jpg" alt="支付宝收款码" style="border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.4);max-width:200px;width:100%;">
+                    <p style="margin:8px 0 0;font-size:0.85em;color:#94a3b8;">支付宝 ¥29</p>
+                </div>
+                <div style="text-align:center;">
+                    <img src="wechat_qr.png" alt="微信收款码" style="border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.4);max-width:200px;width:100%;">
+                    <p style="margin:8px 0 0;font-size:0.85em;color:#94a3b8;">微信 ¥29</p>
+                </div>
+            </div>
+            <p class="note" style="text-align:center;">收款人：季浩昌 · 企业批量采购支持银行对公转账（邮件联系）</p>
+            <p class="note" style="text-align:center;margin-top:8px;">PayPal 链接如打不开（个别网络环境），直接向 <code>358550956@qq.com</code> 转账即可，或邮件告诉我，我发收款请求。</p>
         </div>
 
-        <div class="cta">
-            <p style="color:#94a3b8;">免费版已上架 PyPI，累计下载 <span class="highlight">447</span> 次 | 持续更新中</p>
-            <p style="font-size:0.85em;color:#64748b;margin-top:6px;">数据口径：pepy.tech 统计，截至 2026-10-29</p>
-            <p style="margin-top:12px;"><a href="article.html" style="color:#93c5fd;text-decoration:none;">📖 读技术文章：我给官方 MCP SDK 提了 PR，顺手做了这个热量库</a></p>
+        <div style="text-align:center;margin-top:34px;">
+            <p class="note">免费版已上架 PyPI，近 7 天下载 <span class="highlight">141</span> 次（pypistats，2026-10-23 至 10-29，不含镜像）</p>
+            <p class="note" style="margin-top:10px;"><a href="article.html" style="color:#93c5fd;text-decoration:none;">📖 技术文章：我给官方 MCP SDK 提了 PR，顺手做了个给 AI Agent 用的中国餐饮热量库</a></p>
+            <p class="note" style="margin-top:14px;"><a href="https://github.com/Jihaochang1/foodcalorie-mcp" style="color:#93c5fd;text-decoration:none;">⭐ GitHub 仓库</a> · <a href="https://pypi.org/project/foodcalorie-mcp/" style="color:#93c5fd;text-decoration:none;">PyPI</a></p>
         </div>
     </div>
 </body>
