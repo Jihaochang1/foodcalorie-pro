@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我给官方 MCP SDK 提了 PR，顺手做了个给 AI Agent 用的中国连锁餐饮热量库</title>
+    <meta name="description" content="一个独立开发者的 MCP 实战：从给 modelcontextprotocol/python-sdk 提 PR，到做出真正能用的中国连锁餐饮热量数据服务。">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.85; }
+        .container { max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; }
+        .nav { margin-bottom: 28px; font-size: 0.9em; }
+        .nav a { color: #93c5fd; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        h1 { font-size: 1.95em; line-height: 1.45; margin-bottom: 18px; background: linear-gradient(135deg, #f59e0b, #ef4444); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h2 { font-size: 1.35em; color: #f59e0b; margin: 42px 0 16px; padding-left: 12px; border-left: 4px solid #f59e0b; line-height: 1.5; }
+        p { margin: 16px 0; color: #cbd5e1; }
+        a { color: #93c5fd; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        strong { color: #f8fafc; }
+        blockquote { background: #1e293b; border-left: 3px solid #f59e0b; border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 24px 0; color: #94a3b8; font-style: normal; }
+        ul { margin: 16px 0 16px 4px; list-style: none; }
+        ul li { position: relative; padding-left: 20px; margin: 10px 0; color: #cbd5e1; }
+        ul li:before { content: "▸"; position: absolute; left: 0; color: #f59e0b; }
+        code { background: #334155; color: #fcd34d; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; font-family: ui-monospace, Consolas, Monaco, monospace; }
+        pre { background: #0b1220; border: 1px solid #334155; border-radius: 10px; padding: 16px 18px; margin: 18px 0; overflow-x: auto; }
+        pre code { background: none; color: #a5f3fc; padding: 0; font-size: 0.86em; line-height: 1.7; }
+        table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 0.92em; }
+        th, td { border: 1px solid #334155; padding: 11px 13px; text-align: left; vertical-align: top; }
+        th { background: #1e293b; color: #f59e0b; font-weight: 600; }
+        td { color: #cbd5e1; }
+        .buycard { background: #1e293b; border-radius: 16px; padding: 28px; margin: 44px 0 20px; text-align: center; }
+        .buycard h3 { color: #f59e0b; margin-bottom: 10px; font-size: 1.2em; }
+        .price { font-size: 2.4em; font-weight: bold; color: #f59e0b; margin: 8px 0 4px; }
+        .price span { font-size: 0.42em; color: #94a3b8; font-weight: normal; }
+        .qrs { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin: 22px 0 12px; }
+        .qrs div { text-align: center; }
+        .qrs img { border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); max-width: 200px; width: 100%; }
+        .qrs p { margin: 8px 0 0; font-size: 0.85em; color: #94a3b8; }
+        .btn { display: inline-block; padding: 14px 40px; background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; font-size: 1.05em; font-weight: bold; border-radius: 12px; text-decoration: none; margin-top: 14px; }
+        .btn:hover { opacity: 0.9; text-decoration: none; }
+        .sign { color: #64748b; font-style: italic; margin-top: 36px; font-size: 0.92em; }
+        .foot { margin-top: 40px; padding-top: 22px; border-top: 1px solid #1e293b; font-size: 0.85em; color: #64748b; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav"><a href="index.html">← 返回 FoodCalorie Pro 主页</a></div>
+
+        <h1>我给官方 MCP SDK 提了 PR，顺手做了个给 AI Agent 用的中国连锁餐饮热量库</h1>
+
+        <blockquote>
+            一个独立开发者的 MCP 实战：从给 <code>modelcontextprotocol/python-sdk</code> 提 PR，到做出真正能用的中国连锁餐饮热量数据服务。
+        </blockquote>
+
+        <h2>一、为什么做这个</h2>
+
+        <p>最近给 AI Agent 配饮食相关的工具时，我发现一个很尴尬的事实：<strong>英文营养数据一大把（OpenFoodFacts、MyFitnessPal），但中国连锁餐饮的真实菜单热量数据，几乎没有能直接给 Agent 用的。</strong></p>
+
+        <p>你让 Agent 算「瑞幸生椰拿铁多少大卡」，它要么瞎编，要么给你一个美国星巴克的近似值。对于中国用户，这是刚需——我们天天吃麦当劳、肯德基、瑞幸、蜜雪冰城，但数据散、且多数要自己爬。</p>
+
+        <p>于是我做了 <a href="https://github.com/Jihaochang1/foodcalorie-mcp"><code>foodcalorie-mcp</code></a>：一个 MCP Server，6 个工具（条形码查询、名称搜索、营养汇总、健康建议、品类浏览、营养对比），Agent 直接调。</p>
+
+        <h2>二、我是谁（为什么你该信这份数据）</h2>
+
+        <p>做这个之前，我先给自己攒了点「技术信用」：<strong>给官方的 MCP SDK 提过 PR</strong>。</p>
+
+        <ul>
+            <li><code>modelcontextprotocol/python-sdk</code> 的 <a href="https://github.com/modelcontextprotocol/python-sdk/pull/3746">#3746</a> <strong>已提交、待 maintainer 审核</strong>——修一处 <code>typing.GenericAlias</code> 检测问题。另有 <code>typescript-sdk</code> #3076 / #3118 同样在审。</li>
+            <li>还在 review 的有 typescript-sdk 的 <a href="https://github.com/modelcontextprotocol/typescript-sdk/pull/3076">#3076</a>（保留用户设置的 <code>listChanged</code> 能力）和 <a href="https://github.com/modelcontextprotocol/typescript-sdk/pull/3118">#3118</a>。</li>
+        </ul>
+
+        <p>这里有个真实的踩坑，顺便分享。我之前提过 #3780：修复「请求没有 <code>Authorization</code> 头时应该返回 401」。按 RFC 6750 §3.1，正确做法是返回一个 <code>Bearer</code> challenge（带 <code>resource_metadata</code>），<strong>而不是直接扔一个 <code>error="invalid_token"</code></strong>。但那个 PR 最后被关闭、没合并——原因是官方维护者更关心别的方向。<strong>教训：开源贡献要押在 maintainer 真正需要的 issue 上，而不是自己觉得重要的。</strong></p>
+
+        <p>这个经历让我更在意「生产级」三个字：数据要对、来源要可溯源、行为要符合规范。</p>
+
+        <h2>三、技术实现：一个能用的热量 MCP 怎么搭</h2>
+
+        <p>核心设计很简单，但有几个值得说的点：</p>
+
+        <p><strong>1. 数据分层加载（开放核心模式）</strong></p>
+
+        <p>免费版内置 103 条通用中国食品（饮料、快餐、零食、水果、乳制品等 18 个品类）。Pro 数据通过环境变量 <code>FOODCALORIE_EXTRA_DATA</code> 指向一个 JSON 文件，<strong>零代码</strong>加载：</p>
+
+<pre><code># 加载 Pro 数据包（任选其一）
+export FOODCALORIE_EXTRA_DATA=/path/to/pro_foods.json
+# 问 AI「瑞幸生椰拿铁多少大卡」即可</code></pre>
+
+        <p>实测 103 + 116 = 219 条可以无缝合并。免费用户永远能跑，付费用户只是多一叠更香的数据。</p>
+
+        <p><strong>2. 工具设计围绕 Agent 的真实调用路径</strong></p>
+
+        <p>不是把所有字段塞给你，而是按 Agent 会问的方式暴露工具：<code>search_food_by_name</code>（带品牌联想）、<code>get_daily_nutrition_summary</code>（算一天总热量和每日值占比）、<code>compare_foods</code>（多食品横向对比）。Agent 的 system prompt 只要说「用 foodcalorie 工具查」，就能自然驱动。</p>
+
+        <p><strong>3. 配置只要 5 行</strong></p>
+
+<pre><code>{
+  "mcpServers": {
+    "foodcalorie": {
+      "command": "python",
+      "args": ["-m", "foodcalorie_mcp.server"]
+    }
+  }
+}</code></pre>
+
+        <h2>四、免费 vs Pro：区别在哪</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:22%;"></th>
+                    <th style="width:33%;">免费版</th>
+                    <th>Pro（早鸟 ¥29 限时，原价 ¥49 买断）</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>数据量</td><td>103 条通用食品</td><td><strong>+116 条 / 14 个连锁品牌真实菜单</strong></td></tr>
+                <tr><td>品牌覆盖</td><td>通用</td><td>肯德基、麦当劳、星巴克、瑞幸、海底捞、蜜雪冰城、喜茶、奈雪…</td></tr>
+                <tr><td>营养维度</td><td>基础</td><td>含<strong>咖啡因、钠含量、过敏原</strong></td></tr>
+                <tr><td>数据溯源</td><td>—</td><td><strong>每条带官方来源链接</strong>，可核对</td></tr>
+                <tr><td>赠品</td><td>—</td><td>价值 ¥99 的 Windows 运维工具箱</td></tr>
+            </tbody>
+        </table>
+
+        <p>免费版已经够你跑通 Agent；Pro 解决的是「<strong>我想问的是具体某家连锁的某款产品</strong>」这个真实场景。</p>
+
+        <h2>五、为什么值得（早鸟 ¥29，原价 ¥49）</h2>
+
+        <p>现在限时早鸟价 <strong>¥29</strong>（截至 2026-11-04 或前 50 名，之后涨回 ¥49、再涨 ¥69）。说实话，这价格就是「帮你省掉自己爬菜单 + 逐条核对源头的时间」。连锁菜单经常变、热量还分大小杯/规格，自己维护成本不低。我做的是<strong>真实来源、可溯源、一次买断永久用</strong>，不是订阅制（我本人也不喜欢订阅）。</p>
+
+        <div class="buycard">
+            <h3>💳 立即购买 Pro 数据包</h3>
+            <div class="price">¥29 <span>早鸟价 · 限时至 2026-11-04 / 前 50 名</span></div>
+            <p style="margin:6px 0 0;font-size:0.92em;">原价 <s style="color:#64748b;">¥49</s> &nbsp;·&nbsp; 早鸟结束后涨至 <span style="color:#f59e0b;font-weight:bold;">¥69</span></p>
+            <p style="margin-top:14px;">扫码转账 <strong style="color:#f59e0b;">¥29</strong>（支付宝 / 微信均可），付款后把<strong>截图</strong>发到 <strong style="color:#f59e0b;">jihaochang1@github.com</strong>，标题写「FCPRO付款」，我会立即回复发送下载链接。</p>
+            <div class="qrs">
+                <div>
+                    <img src="alipay_qr.jpg" alt="支付宝收款码">
+                    <p>支付宝</p>
+                </div>
+                <div>
+                    <img src="wechat_qr.png" alt="微信收款码">
+                    <p>微信</p>
+                </div>
+            </div>
+            <p style="font-size:0.85em;color:#94a3b8;">海外用户请邮件联系安排等值支付；企业批量采购支持银行对公转账。</p>
+            <a href="index.html" class="btn">查看完整产品说明</a>
+        </div>
+
+        <h2>六、结语</h2>
+
+        <p>做 MCP 工具这半年，最大的体会是：<strong>信任比功能更难攒</strong>。所以我先去给官方 SDK 提 PR，再拿这个信用背书做产品——希望你拿到手的数据，是真的敢喂给 Agent 的。</p>
+
+        <p>如果免费版对你有用，欢迎去 <a href="https://github.com/Jihaochang1/foodcalorie-mcp">GitHub</a> 点个 Star 或提 Issue；有企业私有化 / 定制数据集需求也欢迎聊。</p>
+
+        <p class="sign">—— 一个给官方 MCP SDK 提过 PR 的独立开发者</p>
+
+        <div class="foot">
+            FoodCalorie Pro · 中国连锁餐饮营养数据库 ·
+            <a href="https://pypi.org/project/foodcalorie-mcp/">免费版 PyPI</a> ·
+            <a href="https://github.com/Jihaochang1/foodcalorie-mcp">GitHub</a>
+        </div>
+    </div>
+</body>
+</html>
