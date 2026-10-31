@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!--
+  维护提示（改价格只改这三处）：
+  1. 海外主力价 $6.99（须与 Agensi 列表价一致）
+  2. 人民币 ¥29 早鸟（限时至 2026-11-04，之后 ¥49）——中文页 index.html 维护
+  3. 交付邮箱 jihaochang1@github.com
+  本页面向海外用户，主 CTA 为 Agensi（即时自动交付），次要为 PayPal 邮件索取。
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodCalorie Pro — Chinese chain-restaurant nutrition data for AI agents</title>
+    <meta name="description" content="116 menu items across 14 Chinese chain restaurants (KFC China, McDonald's China, Starbucks China, Luckin, Mixue, Haidilao). Calories 116/116 with official source links. $6.99 one-time, instant delivery.">
+    <meta property="og:title" content="FoodCalorie Pro — Chinese chain-restaurant nutrition data for AI agents">
+    <meta property="og:description" content="116 chain menu items, 14 brands, calories 116/116 with per-row official source links. Missing macros are reported as missing, not invented.">
+    <meta property="og:type" content="website">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; }
+        .container { max-width: 820px; margin: 0 auto; padding: 40px 20px 60px; }
+        h1 { font-size: 2.4em; text-align: center; margin-bottom: 10px; background: linear-gradient(135deg, #f59e0b, #ef4444); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h2 { font-size: 1.15em; color: #f59e0b; margin-bottom: 14px; }
+        .subtitle { text-align: center; color: #94a3b8; margin-bottom: 28px; }
+        .badge { display: inline-block; background: #1e293b; border: 1px solid #334155; color: #f59e0b; padding: 8px 16px; border-radius: 999px; font-size: 0.88em; }
+        .card { background: #1e293b; border-radius: 16px; padding: 28px; margin-bottom: 20px; border: 1px solid #263449; }
+        .price { font-size: 2.8em; font-weight: bold; color: #f59e0b; line-height: 1.1; }
+        .price span { font-size: 0.35em; color: #94a3b8; font-weight: normal; }
+        .features { list-style: none; margin: 18px 0 4px; }
+        .features li { padding: 9px 0; border-bottom: 1px solid #334155; line-height: 1.6; }
+        .features li:before { content: "✅ "; }
+        .features li.miss { color: #94a3b8; }
+        .features li.miss:before { content: "⛔ "; }
+        .btn { display: block; width: 100%; padding: 15px; background: linear-gradient(135deg, #f59e0b, #d97706); color: #111; font-size: 1.1em; font-weight: bold; border: none; border-radius: 12px; cursor: pointer; text-align: center; text-decoration: none; margin-top: 16px; }
+        .btn:hover { opacity: 0.9; }
+        .btn-ghost { background: transparent; border: 1px solid #475569; color: #cbd5e1; }
+        .btn-paypal { background: linear-gradient(135deg, #0070ba, #003087); color: #fff; }
+        .btn-agensi { background: linear-gradient(135deg, #6366f1, #4338ca); color: #fff; }
+        .brands { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 16px 0 4px; }
+        .brand { background: #263449; padding: 12px 8px; border-radius: 8px; text-align: center; }
+        .brand-name { font-weight: bold; color: #f59e0b; font-size: 0.95em; }
+        .brand-count { color: #94a3b8; font-size: 0.8em; margin-top: 2px; }
+        .contact { background: #1e293b; border-radius: 16px; padding: 28px; border: 1px solid #263449; }
+        .highlight { color: #f59e0b; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9em; margin-top: 10px; }
+        th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid #334155; }
+        th { color: #94a3b8; font-weight: 600; }
+        .pay-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+        .pay-box { background: #172334; border: 1px solid #334155; border-radius: 12px; padding: 18px; }
+        .pay-box h4 { color: #e2e8f0; font-size: 1em; margin-bottom: 6px; }
+        .pay-box p { font-size: 0.85em; color: #94a3b8; line-height: 1.6; }
+        .note { font-size: 0.84em; color: #94a3b8; line-height: 1.7; }
+        .warn { background: #2a1f14; border: 1px solid #5a3d16; border-radius: 10px; padding: 14px 16px; font-size: 0.86em; color: #fbbf24; line-height: 1.7; margin-top: 14px; }
+        code { background: #0f172a; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: #93c5fd; }
+        .lang { text-align: right; font-size: 0.85em; margin-bottom: 6px; }
+        .lang a { color: #93c5fd; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p class="lang"><a href="index.html">中文</a> · <strong>English</strong></p>
+
+        <h1>🍔 FoodCalorie Pro</h1>
+        <p class="subtitle">116 menu items · 14 Chinese chain restaurants · calories 116/116 with source links</p>
+        <div style="text-align:center;margin-bottom:28px;">
+            <span class="badge">🛡️ Maintained by a contributor to the official MCP SDK (python-sdk / typescript-sdk)</span>
+        </div>
+
+        <div class="card">
+            <div class="price">$6.99 <span>one-time · instant delivery on Agensi</span></div>
+            <p style="margin-top:8px;font-size:0.95em;color:#94a3b8;">Not a subscription. Works with the free open-source server — the Pro pack is a data file you point it at.</p>
+            <ul class="features">
+                <li>116 menu items across 14 chains — KFC China 24, Haidilao 20, Mixue 16, McDonald's China 14, Starbucks China 14, Luckin 11…</li>
+                <li><strong>Calories 116/116</strong>, each row carrying an official source link you can click and verify</li>
+                <li>Macros published where the brand publishes them: protein 59 / fat 61 / carbs 54 / sugar 15 / sodium 4 / caffeine 21 (<span class="highlight">real coverage, not padded</span>)</li>
+                <li class="miss">No allergen data — no reliable source exists, so it is omitted and the agent is explicitly told not to guess</li>
+                <li>Loaded with one environment variable; minor-version updates are free</li>
+            </ul>
+            <a href="https://www.agensi.io/skills/foodcalorie-pro-data" class="btn" target="_blank" rel="noopener">Buy on Agensi — $6.99, instant download</a>
+        </div>
+
+        <div class="card">
+            <h2>📊 What you actually get</h2>
+            <table>
+                <tr><th>Field</th><th>Coverage</th><th>Note</th></tr>
+                <tr><td>Calories</td><td>116 / 116</td><td>Every row has a value</td></tr>
+                <tr><td>Official source link</td><td>116 / 116</td><td>Clickable, verifiable</td></tr>
+                <tr><td>Brand / item / size</td><td>116 / 116</td><td>Complete</td></tr>
+                <tr><td>Protein · Fat · Carbs</td><td>59 · 61 · 54</td><td>Only where the brand publishes it</td></tr>
+                <tr><td>Sugar</td><td>15 / 116</td><td>Chinese nutrition panels often omit sugar</td></tr>
+                <tr><td>Sodium</td><td>4 / 116</td><td>Low coverage — do not treat as complete</td></tr>
+                <tr><td>Caffeine</td><td>21 / 116</td><td>Coffee / tea brands only</td></tr>
+                <tr><td>Allergens</td><td>0</td><td>Not provided</td></tr>
+            </table>
+            <div class="warn">
+                If you need all 20 fields filled on every row, this is not that product — datasets like that are almost always fabricated.<br>
+                If you need <em>present means real, absent means absent</em>, and you want your agent to say "this brand doesn't publish that" instead of inventing a number, that is the entire point of this dataset.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🏷️ Brands covered</h2>
+            <div class="brands">
+                <div class="brand"><div class="brand-name">KFC China</div><div class="brand-count">24 items</div></div>
+                <div class="brand"><div class="brand-name">Haidilao</div><div class="brand-count">20 items</div></div>
+                <div class="brand"><div class="brand-name">Mixue</div><div class="brand-count">16 items</div></div>
+                <div class="brand"><div class="brand-name">McDonald's China</div><div class="brand-count">14 items</div></div>
+                <div class="brand"><div class="brand-name">Starbucks China</div><div class="brand-count">14 items</div></div>
+                <div class="brand"><div class="brand-name">Luckin Coffee</div><div class="brand-count">11 items</div></div>
+                <div class="brand"><div class="brand-name">Heytea</div><div class="brand-count">5 items</div></div>
+                <div class="brand"><div class="brand-name">Good Me</div><div class="brand-count">4 items</div></div>
+                <div class="brand"><div class="brand-name">Nayuki</div><div class="brand-count">2 items</div></div>
+                <div class="brand"><div class="brand-name">Chagee</div><div class="brand-count">2 items</div></div>
+                <div class="brand"><div class="brand-name">Sexy Tea</div><div class="brand-count">1 item</div></div>
+                <div class="brand"><div class="brand-name">Auntea Jenny</div><div class="brand-count">1 item</div></div>
+                <div class="brand"><div class="brand-name">ChaPanda</div><div class="brand-count">1 item</div></div>
+                <div class="brand"><div class="brand-name">1 Tea Dot</div><div class="brand-count">1 item</div></div>
+            </div>
+            <p class="note" style="margin-top:14px;">116 items total. New brands are added continuously and ship as free minor-version updates.</p>
+        </div>
+
+        <div class="card">
+            <h2>💡 How to use it</h2>
+            <pre style="background:#0f172a;padding:15px;border-radius:8px;overflow-x:auto;font-size:0.88em;line-height:1.7;">
+# 1. Install the free open-source server
+pip install foodcalorie-mcp
+
+# 2. Point it at the Pro data pack
+export FOODCALORIE_EXTRA_DATA=/path/to/pro_foods.json
+
+# 3. Just ask your agent
+"How many calories in a Luckin coconut latte?"
+"Roughly how many calories is a Haidilao hotpot meal?"
+"Which has fewer calories, a KFC or a McDonald's burger?"</pre>
+            <p class="note" style="margin-top:12px;">Name-keyword search is the reliable path. The free tier's barcodes are example values, not real EANs — that is documented at the top of the README rather than left for you to discover.</p>
+        </div>
+
+        <div class="contact" id="buy">
+            <h2>💳 Get it</h2>
+            <div class="pay-row">
+                <div class="pay-box">
+                    <h4>⚡ Agensi (recommended)</h4>
+                    <p><strong style="color:#f59e0b;">$6.99 USD</strong><br>Automatic delivery, tax handled by the platform, download immediately — no email back-and-forth.</p>
+                    <a class="btn btn-agensi" style="margin-top:12px;font-size:0.95em;padding:12px;" href="https://www.agensi.io/skills/foodcalorie-pro-data" target="_blank" rel="noopener">Buy on Agensi</a>
+                </div>
+                <div class="pay-box">
+                    <h4>📧 PayPal (invoice)</h4>
+                    <p><strong style="color:#f59e0b;">$6.99 USD</strong><br>Email me and I'll send a PayPal invoice. Delivery as soon as it clears.</p>
+                    <a class="btn btn-paypal" style="margin-top:12px;font-size:0.95em;padding:12px;" href="mailto:jihaochang1@github.com?subject=Buy%20FoodCalorie%20Pro%20(PayPal)&body=Hi%2C%20I'd%20like%20to%20buy%20FoodCalorie%20Pro.%20Please%20send%20me%20a%20PayPal%20invoice.%0A%0AMy%20PayPal%20email%3A">Request a PayPal invoice</a>
+                </div>
+            </div>
+            <p class="note" style="margin-top:14px;">PayPal is invoice-based rather than a public payment link, so there is no risk of a mistyped amount and no payment address sitting exposed on a public page.</p>
+            <p class="note" style="margin-top:10px;">Alipay / WeChat (¥29 early bird) is available for buyers inside mainland China — see the <a href="index.html" style="color:#93c5fd;text-decoration:none;">Chinese page</a>.</p>
+        </div>
+
+        <div style="text-align:center;margin-top:34px;">
+            <p class="note">Free tier on PyPI — 141 downloads in the last 7 days (pypistats, 2026-10-23 to 10-29, mirrors excluded)</p>
+            <p class="note" style="margin-top:14px;">
+                <a href="https://github.com/Jihaochang1/foodcalorie-mcp" style="color:#93c5fd;text-decoration:none;">⭐ GitHub</a> ·
+                <a href="https://pypi.org/project/foodcalorie-mcp/" style="color:#93c5fd;text-decoration:none;">PyPI</a> ·
+                <a href="https://www.agensi.io/skills/foodcalorie-pro-data" style="color:#93c5fd;text-decoration:none;">Agensi</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
