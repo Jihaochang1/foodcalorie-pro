@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jihaochang1.github.io/foodcalorie-pro/longtail/sitemap.xml
